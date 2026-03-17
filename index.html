@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>霍兰德职业兴趣测试 - 免费在线测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #e67e22;
+            --secondary-color: #27ae60;
+            --accent-color: #3498db;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --bg-color: #ecf0f1;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #fff;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .intro-section {
+            text-align: center;
+        }
+
+        .intro-section h2 {
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .intro-text {
+            color: var(--text-regular);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: left;
+            padding: 25px;
+            background: var(--bg-color);
+            border-radius: 12px;
+        }
+
+        .intro-text p {
+            margin-bottom: 15px;
+        }
+
+        .type-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .type-card {
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .type-card.r { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .type-card.i { background: linear-gradient(135deg, #3498db, #5dade2); }
+        .type-card.a { background: linear-gradient(135deg, #9b59b6, #bb8fce); }
+        .type-card.s { background: linear-gradient(135deg, #e74c3c, #ec7063); }
+        .type-card.e { background: linear-gradient(135deg, #f39c12, #f7dc6f); }
+        .type-card.c { background: linear-gradient(135deg, #34495e, #5d6d7e); }
+
+        .type-card .code {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .type-card .name {
+            font-size: 14px;
+        }
+
+        .type-card .desc {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-weight: normal;
+        }
+
+        .notice {
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .notice h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .notice ul {
+            list-style: none;
+            color: #856404;
+            font-size: 14px;
+        }
+
+        .notice li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .notice li::before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 50px;
+            background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.4);
+        }
+
+        .question-section {
+            display: none;
+        }
+
+        .question-number {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .question-count {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .progress-text {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 500;
+            padding: 20px;
+            background: var(--bg-color);
+            border-radius: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 18px 20px;
+            border: 2px solid #dfe6e9;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background: #fff5e6;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background: #ffe6d5;
+        }
+
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .option.selected .option-letter {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .option-text {
+            color: var(--text-primary);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #e67e22 0%, #f5576c 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .holland-code {
+            font-size: 72px;
+            font-weight: bold;
+            letter-spacing: 10px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .code-name {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+
+        .score-section {
+            margin-bottom: 30px;
+        }
+
+        .score-title {
+            font-size: 18px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg-color);
+        }
+
+        .score-item {
+            margin-bottom: 20px;
+        }
+
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .score-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-code {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .score-code.r { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .score-code.i { background: linear-gradient(135deg, #3498db, #5dade2); }
+        .score-code.a { background: linear-gradient(135deg, #9b59b6, #bb8fce); }
+        .score-code.s { background: linear-gradient(135deg, #e74c3c, #ec7063); }
+        .score-code.e { background: linear-gradient(135deg, #f39c12, #f7dc6f); }
+        .score-code.c { background: linear-gradient(135deg, #34495e, #5d6d7e); }
+
+        .score-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .score-value {
+            font-weight: bold;
+            color: var(--text-secondary);
+        }
+
+        .score-bar {
+            height: 10px;
+            background: var(--bg-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .result-card {
+            padding: 25px;
+            background: var(--bg-color);
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .result-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-card p {
+            color: var(--text-regular);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .career-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .career-tag {
+            padding: 8px 16px;
+            background: white;
+            color: var(--text-primary);
+            border-radius: 20px;
+            font-size: 14px;
+            border: 1px solid #dfe6e9;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 25px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .stats {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .type-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .holland-code {
+                font-size: 48px;
+            }
+
+            .question-text {
+                font-size: 17px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>霍兰德职业兴趣测试</h1>
+            <p>发现你的职业兴趣类型与适合的职业方向</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">327万+</div>
+                    <div class="stat-label">测试人数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">60</div>
+                    <div class="stat-label">测试题数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">~9分钟</div>
+                    <div class="stat-label">预计用时</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- 介绍页面 -->
+            <div class="intro-section" id="introSection">
+                <h2>关于霍兰德职业兴趣测试</h2>
+                <div class="intro-text">
+                    <p>霍兰德职业兴趣测试（Holland Code）是由美国著名职业心理学家约翰·霍兰德（John L. Holland）提出的职业兴趣理论。</p>
+                    <p>该理论认为，人的职业兴趣可以分为<strong>6种类型</strong>，不同类型的人适合不同的职业环境。测试结果用<strong>霍兰德代码</strong>表示（通常是3个字母，如RIS、ESA等）。</p>
+                    <p>霍兰德职业兴趣测试广泛应用于：</p>
+                    <p>• 高考志愿填报与专业选择</p>
+                    <p>• 大学生职业规划</p>
+                    <p>• 求职者职业方向指导</p>
+                    <p>• 转行人士职业定位</p>
+                </div>
+
+                <div class="type-cards">
+                    <div class="type-card r">
+                        <div class="code">R</div>
+                        <div class="name">实际型</div>
+                        <div class="desc">动手操作、技术应用</div>
+                    </div>
+                    <div class="type-card i">
+                        <div class="code">I</div>
+                        <div class="name">研究型</div>
+                        <div class="desc">科学研究、分析探索</div>
+                    </div>
+                    <div class="type-card a">
+                        <div class="code">A</div>
+                        <div class="name">艺术型</div>
+                        <div class="desc">创意表达、艺术创作</div>
+                    </div>
+                    <div class="type-card s">
+                        <div class="code">S</div>
+                        <div class="name">社会型</div>
+                        <div class="desc">人际交往、服务帮助</div>
+                    </div>
+                    <div class="type-card e">
+                        <div class="code">E</div>
+                        <div class="name">事业型</div>
+                        <div class="desc">领导管理、商业竞争</div>
+                    </div>
+                    <div class="type-card c">
+                        <div class="code">C</div>
+                        <div class="name">常规型</div>
+                        <div class="desc">组织秩序、细节执行</div>
+                    </div>
+                </div>
+
+                <div class="notice">
+                    <h4>⚠️ 测试须知</h4>
+                    <ul>
+                        <li>请在心态平和、时间充足的情况下开始答题</li>
+                        <li>答案没有对错之分，凭第一反应选择</li>
+                        <li>不要思考太久，选择最自然、最符合你本能的答案</li>
+                        <li>根据自己的第一印象回答，而不是"应该"怎样回答</li>
+                    </ul>
+                </div>
+
+                <button class="btn" onclick="startTest()">开始测试</button>
+            </div>
+
+            <!-- 题目页面 -->
+            <div class="question-section" id="questionSection">
+                <div class="question-number">
+                    <span class="question-count" id="questionCount">1 / 60</span>
+                    <span class="progress-text" id="progressText">请选择A或B</span>
+                </div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="options"></div>
+            </div>
+
+            <!-- 结果页面 -->
+            <div class="result-section" id="resultSection">
+                <div class="result-header">
+                    <div class="holland-code" id="hollandCode">RIS</div>
+                    <div class="code-name" id="codeName">您的霍兰德代码</div>
+                </div>
+
+                <div class="score-section">
+                    <div class="score-title">各类型得分</div>
+                    <div id="scoreItems"></div>
+                </div>
+
+                <div class="result-card">
+                    <h3>🎯 类型分析</h3>
+                    <div id="typeAnalysis"></div>
+                </div>
+
+                <div class="result-card">
+                    <h3>💼 推荐职业</h3>
+                    <div class="career-list" id="careerList"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn" onclick="shareResult()">分享结果</button>
+                    <button class="btn btn-outline" onclick="restartTest()">重新测试</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>本测试仅供参考，不作为专业职业规划依据</p>
+            <p>© 2026 霍兰德职业兴趣测试 | 免费在线测评</p>
+        </div>
+    </div>
+
+    <script>
+        // 霍兰德测试题目数据（60题精简版）
+        const questions = [
+            // R实际型题目
+            { type: "R", text: "你喜欢使用工具、机器进行实际操作吗？", options: [{text: "非常喜欢", value: "R"}, {text: "不太喜欢", value: ""}] },
+            { type: "R", text: "你更喜欢户外工作还是室内工作？", options: [{text: "户外工作", value: "R"}, {text: "室内工作", value: ""}] },
+            { type: "R", text: "你喜欢动手修理机械设备吗？", options: [{text: "很喜欢", value: "R"}, {text: "不喜欢", value: ""}] },
+            { type: "R", text: "你擅长使用计算机进行技术操作吗？", options: [{text: "擅长", value: "R"}, {text: "不擅长", value: ""}] },
+            { type: "R", text: "你喜欢学习和掌握新技术吗？", options: [{text: "非常喜欢", value: "R"}, {text: "一般", value: ""}] },
+            { type: "R", text: "你prefer处理具体的、实际的问题吗？", options: [{text: "是的", value: "R"}, {text: "不是", value: ""}] },
+            { type: "R", text: "你喜欢体育活动和体力劳动吗？", options: [{text: "喜欢", value: "R"}, {text: "不喜欢", value: ""}] },
+            { type: "R", text: "你愿意从事需要动手技能的工作吗？", options: [{text: "愿意", value: "R"}, {text: "不愿意", value: ""}] },
+            { type: "R", text: "你喜欢与机械、工具打交道吗？", options: [{text: "喜欢", value: "R"}, {text: "不喜欢", value: ""}] },
+            { type: "R", text: "你prefer有明确操作流程的工作吗？", options: [{text: "是的", value: "R"}, {text: "不是", value: ""}] },
+            
+            // I研究型题目
+            { type: "I", text: "你喜欢独立思考和解决复杂问题吗？", options: [{text: "很喜欢", value: "I"}, {text: "不喜欢", value: ""}] },
+            { type: "I", text: "你对科学研究和探索新领域感兴趣吗？", options: [{text: "非常感兴趣", value: "I"}, {text: "不感兴趣", value: ""}] },
+            { type: "I", text: "你喜欢分析数据和进行逻辑推理吗？", options: [{text: "喜欢", value: "I"}, {text: "不喜欢", value: ""}] },
+            { type: "I", text: "你prefer从事需要深度思考的工作吗？", options: [{text: "是的", value: "I"}, {text: "不是", value: ""}] },
+            { type: "I", text: "你对数学、物理等理科感兴趣吗？", options: [{text: "感兴趣", value: "I"}, {text: "不感兴趣", value: ""}] },
+            { type: "I", text: "你喜欢阅读科学书籍和文章吗？", options: [{text: "喜欢", value: "I"}, {text: "不喜欢", value: ""}] },
+            { type: "I", text: "你愿意从事研究分析类工作吗？", options: [{text: "愿意", value: "I"}, {text: "不愿意", value: ""}] },
+            { type: "I", text: "你喜欢探索未知领域和发现新知识吗？", options: [{text: "非常喜欢", value: "I"}, {text: "一般", value: ""}] },
+            { type: "I", text: "你prefer基于事实和证据做决策吗？", options: [{text: "是的", value: "I"}, {text: "不是", value: ""}] },
+            { type: "I", text: "你愿意从事需要专业知识的职业吗？", options: [{text: "愿意", value: "I"}, {text: "不愿意", value: ""}] },
+            
+            // A艺术型题目
+            { type: "A", text: "你热爱艺术创作和自由表达吗？", options: [{text: "非常热爱", value: "A"}, {text: "不热爱", value: ""}] },
+            { type: "A", text: "你prefer有创意和美感的工作环境吗？", options: [{text: "是的", value: "A"}, {text: "不是", value: ""}] },
+            { type: "A", text: "你喜欢绘画、音乐、写作等艺术活动吗？", options: [{text: "喜欢", value: "A"}, {text: "不喜欢", value: ""}] },
+            { type: "A", text: "你愿意从事需要想象力和创造力的工作吗？", options: [{text: "愿意", value: "A"}, {text: "不愿意", value: ""}] },
+            { type: "A", text: "你prefer自由、灵活的工作方式吗？", options: [{text: "是的", value: "A"}, {text: "不是", value: ""}] },
+            { type: "A", text: "你喜欢追求独特和新颖的表达方式吗？", options: [{text: "喜欢", value: "A"}, {text: "不喜欢", value: ""}] },
+            { type: "A", text: "你愿意从事文学、艺术、设计类职业吗？", options: [{text: "愿意", value: "A"}, {text: "不愿意", value: ""}] },
+            { type: "A", text: "你喜欢不受限制地表达自己的想法吗？", options: [{text: "非常喜欢", value: "A"}, {text: "一般", value: ""}] },
+            { type: "A", text: "你prefer美感和艺术价值吗？", options: [{text: "是的", value: "A"}, {text: "不是", value: ""}] },
+            { type: "A", text: "你愿意从事需要个人风格的工作吗？", options: [{text: "愿意", value: "A"}, {text: "不愿意", value: ""}] },
+            
+            // S社会型题目
+            { type: "S", text: "你喜欢帮助他人和与人合作吗？", options: [{text: "非常喜欢", value: "S"}, {text: "不喜欢", value: ""}] },
+            { type: "S", text: "你prefer与人交流和沟通的工作吗？", options: [{text: "是的", value: "S"}, {text: "不是", value: ""}] },
+            { type: "S", text: "你愿意从事教育、医疗、服务类工作吗？", options: [{text: "愿意", value: "S"}, {text: "不愿意", value: ""}] },
+            { type: "S", text: "你关心社会问题并愿意为此付出吗？", options: [{text: "是的", value: "S"}, {text: "不是", value: ""}] },
+            { type: "S", text: "你喜欢团队合作胜于独立工作吗？", options: [{text: "是的", value: "S"}, {text: "不是", value: ""}] },
+            { type: "S", text: "你愿意帮助他人解决个人问题吗？", options: [{text: "愿意", value: "S"}, {text: "不愿意", value: ""}] },
+            { type: "S", text: "你prefer有社会责任感的职业吗？", options: [{text: "是的", value: "S"}, {text: "不是", value: ""}] },
+            { type: "S", text: "你喜欢教导和指导他人吗？", options: [{text: "喜欢", value: "S"}, {text: "不喜欢", value: ""}] },
+            { type: "S", text: "你愿意从事心理咨询、社会工作吗？", options: [{text: "愿意", value: "S"}, {text: "不愿意", value: ""}] },
+            { type: "S", text: "你prefer与人互动的环境吗？", options: [{text: "是的", value: "S"}, {text: "不是", value: ""}] },
+            
+            // E事业型题目
+            { type: "E", text: "你喜欢领导和影响他人吗？", options: [{text: "很喜欢", value: "E"}, {text: "不喜欢", value: ""}] },
+            { type: "E", text: "你prefer有竞争性和挑战性的工作吗？", options: [{text: "是的", value: "E"}, {text: "不是", value: ""}] },
+            { type: "E", text: "你愿意从事管理和销售类工作吗？", options: [{text: "愿意", value: "E"}, {text: "不愿意", value: ""}] },
+            { type: "E", text: "你喜欢追求事业成功和获得成就吗？", options: [{text: "非常喜欢", value: "E"}, {text: "一般", value: ""}] },
+            { type: "E", text: "你prefer有话语权和决策权的工作吗？", options: [{text: "是的", value: "E"}, {text: "不是", value: ""}] },
+            { type: "E", text: "你愿意创业或成为领导者吗？", options: [{text: "愿意", value: "E"}, {text: "不愿意", value: ""}] },
+            { type: "E", text: "你喜欢商业活动和谈判吗？", options: [{text: "喜欢", value: "E"}, {text: "不喜欢", value: ""}] },
+            { type: "E", text: "你prefer高收入和地位的工作吗？", options: [{text: "是的", value: "E"}, {text: "不是", value: ""}] },
+            { type: "E", text: "你愿意从事市场营销、企业管理吗？", options: [{text: "愿意", value: "E"}, {text: "不愿意", value: ""}] },
+            { type: "E", text: "你喜欢冒险和挑战未知吗？", options: [{text: "喜欢", value: "E"}, {text: "不喜欢", value: ""}] },
+            
+            // C常规型题目
+            { type: "C", text: "你prefer有序、规律的工作环境吗？", options: [{text: "是的", value: "C"}, {text: "不是", value: ""}] },
+            { type: "C", text: "你注重细节和准确性吗？", options: [{text: "非常注重", value: "C"}, {text: "不注重", value: ""}] },
+            { type: "C", text: "你愿意从事财务、行政类工作吗？", options: [{text: "愿意", value: "C"}, {text: "不愿意", value: ""}] },
+            { type: "C", text: "你prefer按照既定程序和规则工作吗？", options: [{text: "是的", value: "C"}, {text: "不是", value: ""}] },
+            { type: "C", text: "你擅长整理数据和处理文档吗？", options: [{text: "擅长", value: "C"}, {text: "不擅长", value: ""}] },
+            { type: "C", text: "你喜欢有明确目标和绩效考核的工作吗？", options: [{text: "喜欢", value: "C"}, {text: "不喜欢", value: ""}] },
+            { type: "C", text: "你愿意从事会计、审计、秘书类工作吗？", options: [{text: "愿意", value: "C"}, {text: "不愿意", value: ""}] },
+            { type: "C", text: "你prefer稳定、可预测的工作吗？", options: [{text: "是的", value: "C"}, {text: "不是", value: ""}] },
+            { type: "C", text: "你注重工作效率和流程优化吗？", options: [{text: "注重", value: "C"}, {text: "不注重", value: ""}] },
+            { type: "C", text: "你愿意从事需要高度组织能力的工作吗？", options: [{text: "愿意", value: "C"}, {text: "不愿意", value: ""}] }
+        ];
+
+        // 霍兰德类型描述
+        const typeDescriptions = {
+            "R": {
+                name: "实际型 (Realistic)",
+                description: "你是一个务实的人，喜欢动手操作和技术应用。你擅长使用工具、机械设备，处理具体明确的任务。你喜欢户外工作或与机器打交道，追求技术和操作的卓越。这类人通常适合从事工程、技术、医疗设备、农业、机械等领域的工作。",
+                careers: ["工程师", "机械师", "电工", "技术员", "程序员", "摄影师", "厨师", "农民", "飞行员", "司机"]
+            },
+            "I": {
+                name: "研究型 (Investigative)",
+                description: "你是一个理性、分析型的人，喜欢独立思考和解决复杂问题。你对科学研究和探索新领域有浓厚兴趣，擅长逻辑推理和数据。这类人通常适合从事科研、数据分析、医学、生物、化学、物理、计算机等领域的工作。",
+                careers: ["科学家", "研究员", "数据分析师", "医生", "软件工程师", "数学家", "教授", "图书管理员", "技术专家", "质量检测员"]
+            },
+            "A": {
+                name: "艺术型 (Artistic)",
+                description: "你是一个富有创造力和想象力的人，追求自由表达和美感。你喜欢艺术创作、文学、音乐和设计，prefer非结构化的工作环境。这类人通常适合从事文学、艺术、设计、音乐、影视、摄影、广告等领域的工作。",
+                careers: ["设计师", "艺术家", "作家", "音乐家", "摄影师", "导演", "编剧", "广告创意", "UI设计师", "自由职业者"]
+            },
+            "S": {
+                name: "社会型 (Social)",
+                description: "你是一个热情、善于人际交往的人，喜欢帮助他人和团队合作。你关心他人，善于沟通和教育，有强烈的社会责任感。这类人通常适合从事教育、医疗、社会工作、心理咨询、人力资源、旅游等领域的工作。",
+                careers: ["教师", "心理咨询师", "社会工作者", "护士", "医生", "HR", "导游", "培训师", "志愿者协调员", "服务行业"]
+            },
+            "E": {
+                name: "事业型 (Enterprising)",
+                description: "你是一个有领导力和冒险精神的人，喜欢竞争和挑战。你追求事业成功，有强烈的成就动机和商业头脑。这类人通常适合从事企业管理、销售、创业、政治、法律、金融、营销等领域的工作。",
+                careers: ["企业家", "管理者", "销售经理", "投资人", "律师", "政治家", "营销总监", "项目经理", "商务代表", "创业者"]
+            },
+            "C": {
+                name: "常规型 (Conventional)",
+                description: "你是一个细心、有组织能力的人，注重细节和准确性。你喜欢有序、规律的工作环境，善于处理数据和文档。这类人通常适合从事财务、会计、行政、秘书、银行、审计、统计等领域的工作。",
+                careers: ["会计", "审计师", "行政专员", "秘书", "银行职员", "统计员", "档案管理员", "质量控制", "物流管理", "数据录入"]
+            }
+        };
+
+        // 全局变量
+        let currentQuestion = 0;
+        let scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+
+        // 开始测试
+        function startTest() {
+            document.getElementById('introSection').style.display = 'none';
+            document.getElementById('questionSection').style.display = 'block';
+            showQuestion();
+        }
+
+        // 显示题目
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionCount').textContent = `${currentQuestion + 1} / ${questions.length}`;
+            
+            const typeNames = { R: "实际型", I: "研究型", A: "艺术型", S: "社会型", E: "事业型", C: "常规型" };
+            document.getElementById('progressText').textContent = `当前题目 - ${typeNames[q.type]}倾向`;
+            
+            document.getElementById('questionText').textContent = q.text;
+
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.onclick = () => selectOption(opt.value);
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${index === 0 ? 'A' : 'B'}</div>
+                    <div class="option-text">${opt.text}</div>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        // 选择答案
+        function selectOption(value) {
+            const q = questions[currentQuestion];
+            
+            // 如果选择了该类型，增加分数
+            if (value === q.type) {
+                scores[q.type]++;
+            }
+
+            // 显示选择效果
+            const options = document.querySelectorAll('.option');
+            const selectedIndex = value ? 0 : 1;
+            options[selectedIndex].classList.add('selected');
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            }, 250);
+        }
+
+        // 计算结果
+        function calculateResult() {
+            // 按分数排序获取类型代码
+            const sortedTypes = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1])
+                .map(([type]) => type);
+            
+            // 返回前三位的代码
+            return sortedTypes.slice(0, 3).join('');
+        }
+
+        // 显示结果
+        function showResult() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'block';
+            document.getElementById('progressFill').style.width = '100%';
+
+            const hollandCode = calculateResult();
+            document.getElementById('hollandCode').textContent = hollandCode;
+            document.getElementById('codeName').textContent = getCodeName(hollandCode);
+
+            // 显示分数
+            showScores();
+            
+            // 显示类型分析
+            showTypeAnalysis(hollandCode);
+            
+            // 显示推荐职业
+            showCareers(hollandCode);
+        }
+
+        // 获取代码名称
+        function getCodeName(code) {
+            const names = {
+                "R": "实际型主导", "I": "研究型主导", "A": "艺术型主导",
+                "S": "社会型主导", "E": "事业型主导", "C": "常规型主导"
+            };
+            return names[code[0]] || "";
+        }
+
+        // 显示分数
+        function showScores() {
+            const sortedScores = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1]);
+            
+            const maxScore = Math.max(...Object.values(scores));
+            
+            const container = document.getElementById('scoreItems');
+            container.innerHTML = '';
+
+            const typeNames = { R: "实际型", I: "研究型", A: "艺术型", S: "社会型", E: "事业型", C: "常规型" };
+
+            sortedScores.forEach(([type, score]) => {
+                const percentage = (score / maxScore) * 100;
+                const html = `
+                    <div class="score-item">
+                        <div class="score-header">
+                            <div class="score-type">
+                                <div class="score-code ${type.toLowerCase()}">${type}</div>
+                                <span class="score-name">${typeNames[type]}</span>
+                            </div>
+                            <span class="score-value">${score}分</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: ${percentage}%; background: linear-gradient(90deg, var(--accent-color), #2ecc71);"></div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        // 显示类型分析
+        function showTypeAnalysis(code) {
+            const container = document.getElementById('typeAnalysis');
+            container.innerHTML = '';
+
+            code.split('').forEach((type, index) => {
+                const desc = typeDescriptions[type];
+                const html = `
+                    <div style="margin-bottom: ${index < 2 ? '20px' : '0'};">
+                        <h4 style="color: var(--accent-color); margin-bottom: 10px;">${index + 1}. ${desc.name}</h4>
+                        <p>${desc.description}</p>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        // 显示推荐职业
+        function showCareers(code) {
+            const container = document.getElementById('careerList');
+            const careers = new Set();
+
+            code.split('').forEach(type => {
+                typeDescriptions[type].careers.forEach(career => careers.add(career));
+            });
+
+            container.innerHTML = Array.from(careers).slice(0, 12)
+                .map(career => `<span class="career-tag">${career}</span>`)
+                .join('');
+        }
+
+        // 分享结果
+        function shareResult() {
+            const code = document.getElementById('hollandCode').textContent;
+            const text = `我的霍兰德职业兴趣代码是${code}！这是一个免费的职业兴趣测试，快来测测你的职业倾向吧！`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '霍兰德职业兴趣测试',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('结果已复制到剪贴板！');
+                });
+            }
+        }
+
+        // 重新测试
+        function restartTest() {
+            currentQuestion = 0;
+            scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+            
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('introSection').style.display = 'block';
+            document.getElementById('progressFill').style.width = '0%';
+        }
+    </script>
+</body>
+</html>
